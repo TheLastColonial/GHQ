@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GHQ.Core/GHQ.Core.csproj" />
+    <Project Path="src/GHQ.Server/GHQ.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GHQ.Core.Tests/GHQ.Core.Tests.csproj" />
+  </Folder>
+</Solution>
