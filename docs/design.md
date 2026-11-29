@@ -105,13 +105,24 @@ The umpire chooses the mode when the game is created.
 
 ### 4.1 Turn-based mode (focus for now)
 
-- Each turn is **one hour of game time**.
-- During a turn, players review their picture and write orders for their units. Orders are given **simultaneously**: neither player sees the other's orders. **[GUESS]** Players mark their orders as ready, and the umpire sees who is ready.
-- **The umpire reviews the orders.** Before anything is calculated, the umpire checks every player's orders and can query, correct or reject an order (for example, one that is impossible or breaks the briefing).
-- **The umpire moves the turn on.** Once the orders are checked, the umpire advances the turn, and the engine simulates the hour and produces each player's new view.
+Each turn is **one hour of game time**, and runs as a fixed cycle:
+
+| Step | Who | What happens |
+|---|---|---|
+| 1. **Situation update** | Player receives | The current game time and weather, intelligence gained, and reports from their units. This is the player's whole picture for the hour. |
+| 2. **Plan** | Player | Plans the next hour and writes orders for their units. |
+| 3. **Submit** | Player | Submits the orders. **[GUESS]** Orders are given simultaneously: no player sees another's orders. |
+| 4. **Umpire review** | Umpire | Reviews every player's orders and asks clarifying questions. If needed, the player amends and resubmits, and the umpire reviews again. Repeat until the umpire accepts them. |
+| 5. **Process** | Engine, then umpire | The engine simulates the hour. The umpire checks the results and adjusts them if needed. |
+| 6. **Next turn** | | The checked results become each player's situation update, and the cycle starts again at step 1. |
+
+Notes on the cycle:
+
+- **Clarifying questions** are a thread between the umpire and one player, attached to that turn's orders. Questions and answers are kept in the game log. **[GUESS]** The umpire can also query a single order rather than the whole set.
+- **Weather** is part of the game state. **[GUESS]** It follows a forecast the umpire sets up before the game, and the umpire can change it at any time. It affects visibility, movement and air or artillery effectiveness.
+- **Intelligence gained** covers spotted and last-known enemy units (section 3.2). **Reports from units** cover their own state: position, strength, ammunition, fuel and what they did during the hour.
 - Inside the hour the engine simulates in small ticks (**[GUESS]** one minute of game time), so movement, spotting and contact happen continuously rather than all at once.
 - Units with no new orders carry on with their current ones. **[GUESS]** A unit that makes unexpected contact mid-turn reacts according to its posture (for example, a marching unit halts and deploys, a defending unit holds).
-- **The umpire checks the results.** Before players are sent their reports, the umpire reviews the calculated results of the hour and adjusts them if needed. Only then are the new player views released.
 
 ### 4.2 Live mode (later)
 
@@ -263,6 +274,7 @@ These are deliberately out of the core and will be added as separate modules:
 | Modes | Chosen at game start: turn based (umpire advances each turn) or live (real time). Turn based first. |
 | Order review | In turn-based mode the umpire reviews and checks all orders before the engine calculates the turn |
 | Results review | The umpire checks the calculated results before players are sent their reports |
+| Turn cycle | Situation update (time, weather, intelligence, unit reports), plan, submit, umpire review with clarifying questions and resubmission, process, repeat |
 | Turn length | One hour of game time per turn |
 | Inspiration | British Army wargaming, 1956 (Alex holds a paper copy only) |
 | Umpiring | Engine calculates the details; umpire steps in as required to change them |
