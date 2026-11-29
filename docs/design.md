@@ -194,7 +194,7 @@ OSM shows the world as it is today. For the Cold War theme this is mostly accept
 
 ## 7. Architecture sketch
 
-**[GUESS]** The repo's Visual Studio `.gitignore` suggests a C#/.NET stack:
+**[GUESS]** The repo's Visual Studio `.gitignore` suggests a C#/.NET stack, which is sketched below. Note that a separate fog of war prototype was built in TypeScript on Node, because .NET could not be installed in the cloud sandbox. The stack choice is still open (Q8), and the components below translate directly to Node (for example `ws` instead of SignalR, Passport or Auth.js instead of ASP.NET Core Identity).
 
 - **Server:** ASP.NET Core. Game state, rules engine, visibility, accounts.
 - **Auth:** ASP.NET Core Identity for email and password, plus Google sign-in through OpenID Connect.
@@ -238,4 +238,4 @@ Out of the MVP: free-text orders, other themes, electronic warfare, air power be
 5. **Q5. Umpire involvement.** Should turns resolve automatically, with the umpire stepping in when they want, or should the umpire approve each turn?
 6. **Q6. Factions.** Real NATO and Warsaw Pact orders of battle, fictional ones, or both?
 7. **Q7. Air and nuclear/chemical.** Should air support and NBC be in scope for the Cold War theme, and if so, as umpire-injected events or as orders players can give?
-8. **Q8. Stack.** Is .NET the intended backend, as the `.gitignore` suggests?
+8. **Q8. Stack.** Is .NET the intended backend, as the `.gitignore` suggests, or TypeScript on Node, as used in the fog of war prototype?
