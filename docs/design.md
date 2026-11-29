@@ -111,7 +111,7 @@ The umpire chooses the mode when the game is created.
 - **The umpire moves the turn on.** Once the orders are checked, the umpire advances the turn, and the engine simulates the hour and produces each player's new view.
 - Inside the hour the engine simulates in small ticks (**[GUESS]** one minute of game time), so movement, spotting and contact happen continuously rather than all at once.
 - Units with no new orders carry on with their current ones. **[GUESS]** A unit that makes unexpected contact mid-turn reacts according to its posture (for example, a marching unit halts and deploys, a defending unit holds).
-- **[GUESS]** Before releasing the new views, the umpire can also review the results of the hour and adjust them (Q3).
+- **The umpire checks the results.** Before players are sent their reports, the umpire reviews the calculated results of the hour and adjusts them if needed. Only then are the new player views released.
 
 ### 4.2 Live mode (later)
 
@@ -262,6 +262,7 @@ These are deliberately out of the core and will be added as separate modules:
 | Factions | Named by the umpire before the game. Blue and Red for the MVP. |
 | Modes | Chosen at game start: turn based (umpire advances each turn) or live (real time). Turn based first. |
 | Order review | In turn-based mode the umpire reviews and checks all orders before the engine calculates the turn |
+| Results review | The umpire checks the calculated results before players are sent their reports |
 | Turn length | One hour of game time per turn |
 | Inspiration | British Army wargaming, 1956 (Alex holds a paper copy only) |
 | Umpiring | Engine calculates the details; umpire steps in as required to change them |
@@ -276,6 +277,5 @@ These are deliberately out of the core and will be added as separate modules:
 
 1. **Q1. The 1956 source.** Alex has a paper copy only. Photos of the movement rates, fire and casualty tables, and umpiring procedure pages would let us build the Cold War theme pack from the source rather than from guesses.
 2. **Q2. Simultaneous orders.** In turn-based mode, do both players write orders for the same hour at the same time, without seeing each other's? (Assumed yes.)
-3. **Q3. Results review.** The umpire reviews orders before calculation (confirmed). Should the umpire also review the calculated results before players see them, or only adjust afterwards if needed?
-4. **Q4. Live mode clock.** In live mode, should game time run at real speed, or can the umpire speed it up?
-5. **Q5. Front end.** Any preference for the browser client: Blazor (stays in .NET), or a JavaScript framework such as React?
+3. **Q3. Live mode clock.** In live mode, should game time run at real speed, or can the umpire speed it up?
+4. **Q4. Front end.** Any preference for the browser client: Blazor (stays in .NET), or a JavaScript framework such as React?
