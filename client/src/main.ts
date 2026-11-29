@@ -1,10 +1,14 @@
 import * as maplibregl from "maplibre-gl";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
 import { GameConnection, type UnitDto } from "./game";
 
 // Free vector tiles, no API key needed. Swap for a custom "staff map" style later.
 const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+
+// The ES module build of maplibre-gl needs to be told where its worker lives.
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 const gameId = new URLSearchParams(location.search).get("game") ?? "demo";
 const statusEl = document.getElementById("status")!;
