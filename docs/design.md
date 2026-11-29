@@ -1,6 +1,6 @@
 # GHQ: Core Game Design
 
-> **Status:** third draft, 2026-11-29. Revised after Alex's second round of answers.
+> **Status:** third draft, 2026-11-29 (updated with order review). Revised after Alex's second round of answers.
 > Anything tagged **[GUESS]** is still an assumption and needs a decision from Alex.
 > Confirmed decisions are listed in section 10, and open questions in section 11.
 
@@ -107,10 +107,11 @@ The umpire chooses the mode when the game is created.
 
 - Each turn is **one hour of game time**.
 - During a turn, players review their picture and write orders for their units. Orders are given **simultaneously**: neither player sees the other's orders. **[GUESS]** Players mark their orders as ready, and the umpire sees who is ready.
-- **The umpire moves the turn on.** When the umpire advances the turn, the engine simulates the hour and produces each player's new view.
+- **The umpire reviews the orders.** Before anything is calculated, the umpire checks every player's orders and can query, correct or reject an order (for example, one that is impossible or breaks the briefing).
+- **The umpire moves the turn on.** Once the orders are checked, the umpire advances the turn, and the engine simulates the hour and produces each player's new view.
 - Inside the hour the engine simulates in small ticks (**[GUESS]** one minute of game time), so movement, spotting and contact happen continuously rather than all at once.
 - Units with no new orders carry on with their current ones. **[GUESS]** A unit that makes unexpected contact mid-turn reacts according to its posture (for example, a marching unit halts and deploys, a defending unit holds).
-- **[GUESS]** Before releasing the new views, the umpire can review the results of the hour and adjust them.
+- **[GUESS]** Before releasing the new views, the umpire can also review the results of the hour and adjust them (Q3).
 
 ### 4.2 Live mode (later)
 
@@ -119,7 +120,7 @@ The umpire chooses the mode when the game is created.
 
 ### 4.3 Inspiration: British Army wargaming, 1956
 
-The hourly turn and umpire-driven structure follow post-war British Army wargaming practice, which Alex has named as the main inspiration. **[GUESS]** The details of that method (how its umpires adjudicated movement, fire and casualties, and what tables it used) are not yet captured here. See Q1.
+The hourly turn and umpire-driven structure follow post-war British Army wargaming practice, which Alex has named as the main inspiration. **[GUESS]** The details of that method (how its umpires adjudicated movement, fire and casualties, and what tables it used) are not yet captured here. Alex has a paper copy only, so the relevant rates and tables will need to be photographed or transcribed into the theme pack. See Q1.
 
 ## 5. Scale, units and orders
 
@@ -260,8 +261,9 @@ These are deliberately out of the core and will be added as separate modules:
 | Players per side | One for now. Later, several, each with their own separate picture. |
 | Factions | Named by the umpire before the game. Blue and Red for the MVP. |
 | Modes | Chosen at game start: turn based (umpire advances each turn) or live (real time). Turn based first. |
+| Order review | In turn-based mode the umpire reviews and checks all orders before the engine calculates the turn |
 | Turn length | One hour of game time per turn |
-| Inspiration | British Army wargaming, 1956 |
+| Inspiration | British Army wargaming, 1956 (Alex holds a paper copy only) |
 | Umpiring | Engine calculates the details; umpire steps in as required to change them |
 | Orders | Fixed per-unit orders for now (March, Attack, Defend, each with a location). Free-text orders later. |
 | Theme | Cold War first, other themes later |
@@ -272,8 +274,8 @@ These are deliberately out of the core and will be added as separate modules:
 
 ## 11. Open questions for Alex
 
-1. **Q1. The 1956 source.** Do you have a copy of, or notes from, the 1956 British Army wargaming material? Its movement rates, fire and casualty tables, and umpiring procedure would shape the engine directly, and I'd rather work from the source than guess.
-2. **Q2. Simultaneous orders.** In turn-based mode, do both players write orders for the same hour at the same time, without seeing each other's, before the umpire advances? (Assumed yes.)
-3. **Q3. Umpire review.** After the engine resolves an hour, should the umpire review and adjust the results before players see them, or adjust afterwards if needed?
+1. **Q1. The 1956 source.** Alex has a paper copy only. Photos of the movement rates, fire and casualty tables, and umpiring procedure pages would let us build the Cold War theme pack from the source rather than from guesses.
+2. **Q2. Simultaneous orders.** In turn-based mode, do both players write orders for the same hour at the same time, without seeing each other's? (Assumed yes.)
+3. **Q3. Results review.** The umpire reviews orders before calculation (confirmed). Should the umpire also review the calculated results before players see them, or only adjust afterwards if needed?
 4. **Q4. Live mode clock.** In live mode, should game time run at real speed, or can the umpire speed it up?
 5. **Q5. Front end.** Any preference for the browser client: Blazor (stays in .NET), or a JavaScript framework such as React?
