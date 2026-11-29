@@ -15,6 +15,7 @@ General Headquarters - A kriegspiel styled online open game, played on real-worl
 
 - .NET 10 SDK
 - Node.js 22+
+- Docker (optional, for the Compose stack)
 
 ## Running locally
 
@@ -39,12 +40,26 @@ cd client && npm run build && cd ..
 dotnet run --project src/GHQ.Server
 ```
 
+## Running with Docker Compose
+
+This starts the server and a Postgres database with PostGIS, which is how GHQ runs locally end to end (Azure hosts it in production):
+
+```sh
+docker compose up --build                # http://localhost:8080
+```
+
+The server reads its database connection from `ConnectionStrings:Ghq`. The game does not store anything in the database yet.
+
 ## Tests
 
 ```sh
 dotnet test
 cd client && npm run typecheck
 ```
+
+## Licence
+
+GHQ is licensed under the [GNU Affero General Public License v3.0](LICENSE).
 
 ## Map tiles
 
