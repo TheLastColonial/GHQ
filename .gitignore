@@ -424,3 +424,7 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# GHQ
+# Built client output (produced by `npm run build` in client/)
+src/GHQ.Server/wwwroot/
