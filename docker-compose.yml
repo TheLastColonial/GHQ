@@ -1,0 +1,32 @@
+# Local development stack: the GHQ server plus Postgres with PostGIS.
+# Start with: docker compose up --build   then open http://localhost:8080
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: ghq
+      POSTGRES_USER: ghq
+      POSTGRES_PASSWORD: ghq-local-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - ghq-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghq -d ghq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Ghq: Host=db;Database=ghq;Username=ghq;Password=ghq-local-only
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  ghq-db:
