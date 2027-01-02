@@ -1,0 +1,200 @@
+openapi: 3.1.0
+info:
+  title: GHQ Game Views API
+  version: 0.1.0
+  description: >
+    Read-only views of a game (feature 001-unit-map-view).
+    There is one view per participant: the umpire's view is the unified view, and
+    each player's view holds only their own side's units. Views are built on the
+    server. Routes are kept flat: participant ids are globally unique, so a view
+    is addressed by its participant alone. No authentication in this feature; a later
+    feature adds it, letting a participant read their own view and the umpire read
+    every view in their game. The API is versioned by the X-Api-Version header.
+servers:
+  - url: http://localhost:5080
+paths:
+  /api/games:
+    get:
+      operationId: listGames
+      summary: List loaded games and their participants, so a view can be chosen.
+      parameters:
+        - $ref: '#/components/parameters/ApiVersion'
+      responses:
+        '200':
+          description: All loaded games.
+          headers:
+            api-supported-versions: { $ref: '#/components/headers/ApiSupportedVersions' }
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/GameSummary' }
+        '400':
+          description: The API version is not supported.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  /api/views/{participantId}:
+    get:
+      operationId: getParticipantView
+      summary: Get the view of the game as one participant sees it.
+      parameters:
+        - $ref: '#/components/parameters/ApiVersion'
+        - name: participantId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-z0-9-]{1,64}$'
+      responses:
+        '200':
+          description: The participant's view.
+          headers:
+            api-supported-versions: { $ref: '#/components/headers/ApiSupportedVersions' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipantView'
+        '400':
+          description: The participant id is not valid, or the API version is not supported.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: No participant has this id.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  /health:
+    get:
+      operationId: getHealth
+      summary: Liveness check.
+      responses:
+        '200':
+          description: The API is running and the scenarios have loaded.
+components:
+  parameters:
+    ApiVersion:
+      name: X-Api-Version
+      in: header
+      required: false
+      description: The API version. Version 1 is used when the header is absent.
+      schema: { type: string, default: '1' }
+  headers:
+    ApiSupportedVersions:
+      description: The API versions the server supports.
+      schema: { type: string }
+  schemas:
+    Side:
+      type: string
+      enum: [blufor, redfor]
+    UnitType:
+      type: string
+      enum: [infantry, armour, engineers, headquarters, unknown]
+    OrderKind:
+      type: string
+      enum: [attack, march, defend]
+    ParticipantRole:
+      type: string
+      enum: [umpire, player]
+    Position:
+      type: object
+      additionalProperties: false
+      required: [latitude, longitude]
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+    AreaOfOperations:
+      type: object
+      additionalProperties: false
+      required: [southWest, northEast]
+      properties:
+        southWest: { $ref: '#/components/schemas/Position' }
+        northEast: { $ref: '#/components/schemas/Position' }
+    Strength:
+      type: object
+      additionalProperties: false
+      required: [current, full]
+      properties:
+        current: { type: integer, minimum: 0 }
+        full: { type: integer, minimum: 1 }
+    ParticipantSummary:
+      type: object
+      additionalProperties: false
+      required: [id, name, role]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        role: { $ref: '#/components/schemas/ParticipantRole' }
+        side:
+          description: Present for players, absent for the umpire.
+          $ref: '#/components/schemas/Side'
+    GameSummary:
+      type: object
+      additionalProperties: false
+      required: [id, name, participants]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        participants:
+          type: array
+          items: { $ref: '#/components/schemas/ParticipantSummary' }
+    UnitReference:
+      type: object
+      additionalProperties: false
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    OrderSummary:
+      type: object
+      additionalProperties: false
+      required: [kind, location, issuedAt]
+      properties:
+        kind: { $ref: '#/components/schemas/OrderKind' }
+        location: { $ref: '#/components/schemas/Position' }
+        locationName: { type: string }
+        issuedAt: { type: string, format: date-time }
+    UnitDetail:
+      type: object
+      additionalProperties: false
+      required: [id, name, side, type, position, strength, parentUnit, mostRecentOrder]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        side: { $ref: '#/components/schemas/Side' }
+        type: { $ref: '#/components/schemas/UnitType' }
+        position: { $ref: '#/components/schemas/Position' }
+        strength: { $ref: '#/components/schemas/Strength' }
+        parentUnit:
+          oneOf:
+            - $ref: '#/components/schemas/UnitReference'
+            - type: 'null'
+        mostRecentOrder:
+          oneOf:
+            - $ref: '#/components/schemas/OrderSummary'
+            - type: 'null'
+    ParticipantView:
+      type: object
+      additionalProperties: false
+      required: [gameId, gameName, participant, areaOfOperations, units]
+      properties:
+        gameId: { type: string }
+        gameName: { type: string }
+        participant: { $ref: '#/components/schemas/ParticipantSummary' }
+        areaOfOperations: { $ref: '#/components/schemas/AreaOfOperations' }
+        units:
+          description: Umpire, every unit. Player, only their side's units.
+          type: array
+          items: { $ref: '#/components/schemas/UnitDetail' }
+    ProblemDetails:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        traceId: { type: string }
